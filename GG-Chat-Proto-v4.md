@@ -8,11 +8,30 @@
 ## 1. Подключение к серверу и получение сессии:
 > Здесь и далее в качестве примера будет приводится код с использованием библиотеки Autobahn|JS.
 
+Подключение без авторизации:
 ```javascript
 var session;
 var connection = new autobahn.Connection({url: '<CONNECTION_URL>', realm: 'realm1'});
 connection.onopen = (sess) => session = sess;
 ```
+
+Подключение с авторизацией:
+```javascript
+
+var userId = 1;
+var userToken = 'USERTOKEN';
+
+var session;
+var connection = new autobahn.Connection({
+    url: '<CONNECTION_URL>', 
+    realm: 'realm1',
+    authmethods: ["ticket"],
+    authid: 1,
+    onchallenge: (session, method, extra) => method === "ticket" ? userToken : false;
+});
+connection.onopen = (sess) => session = sess;
+```
+
 
 ## 2. Получение новых сообщений:
 Если вы хотите просто получать новые сообщения, то вам достаточно подписаться на необходимый pub/sub канал. Для каждого нового сообщения автоматически будет вызываться callback-функция.
@@ -28,10 +47,16 @@ session.subscribe('gg.chat.{roomId}.messages', (args) => {
 ## 3. История сообщений
 Запрос истории сообщений осуществляется вызовом метода get_history:
 ```javascript
-session.call('gg.chat.get_history', [roomId]).then(data => {
-    console.log("Result:", data); // [ChatMessage, ...]
+session.call('gg.chat.get_history', [roomId]).then(messages => {
+    console.log("Result:", messages); // [ChatMessage, ...]
 })
 ```
 
-## 4. Авторизация и подключение к комнате
-Для взаимодействия с чатом (отправка сообщений, голосования, модерация и тд)
+## 4. Подключение к комнате
+Для взаимодействия с чатом (отправка сообщений, голосования, модерация и тд) необходимо подключиться к нужной комнате. В ответ сервер вернет информацию о комнате и пользователе.
+
+```javascript
+session.call('gg.chat.join', [roomId]).then(data => {
+    console.log("Result:", data); // ChatRoom
+})
+```
