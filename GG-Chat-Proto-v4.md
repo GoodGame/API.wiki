@@ -22,7 +22,7 @@ session.subscribe('gg.chat.{roomId}.messages', (args) => {
    console.log(args[0]);  // Объект ChatMessage
 })
 ```
-Где roomId - уникальный идентификатор комнаты.
+Где **roomId** - уникальный идентификатор комнаты.
 Для стримов id комнаты совпадает с id канала.
 
 ## 3. История сообщений
