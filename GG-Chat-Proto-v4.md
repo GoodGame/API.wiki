@@ -32,7 +32,6 @@ var connection = new autobahn.Connection({
 connection.onopen = (sess) => session = sess;
 ```
 
-
 ## 2. Получение новых сообщений:
 Если вы хотите просто получать новые сообщения, то вам достаточно подписаться на необходимый pub/sub канал. Для каждого нового сообщения автоматически будет вызываться callback-функция.
 
@@ -52,7 +51,16 @@ session.call('gg.chat.get_history', [roomId]).then(messages => {
 })
 ```
 
-## 4. Подключение к комнате
+## 4. Запрос списка пользователей канала
+```javascript
+session.call('gg.chat.users_list', [roomId]).then(data => {
+    console.log("Result:", data); // [ChatUser, ...]
+})
+```
+
+## Все операции, перечисленные ниже, требуют обязательной авторизации и подключения к комнате
+
+## 5. Подключение к комнате
 Для взаимодействия с чатом (отправка сообщений, голосования, модерация и тд) необходимо подключиться к нужной комнате. В ответ сервер вернет информацию о комнате и пользователе.
 
 ```javascript
@@ -60,3 +68,16 @@ session.call('gg.chat.join', [roomId]).then(data => {
     console.log("Result:", data); // ChatRoom
 })
 ```
+
+## 5. Отправка сообщения
+> Для того, чтобы отправлять сообщения в чат, необходимо предварительно подключиться к комнате.
+```javascript
+session.call('gg.chat.send_message', [msg]).then(data => {
+    console.log("Result:", data); // {success: true, error: ""}
+})
+```
+Где **msg** - объект типа ChatMessage
+
+
+
+
