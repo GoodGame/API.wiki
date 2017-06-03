@@ -41,7 +41,7 @@ connection.onopen = (sess) => session = sess;
 
 ```javascript
 session.subscribe('gg.chat.{roomId}.messages', (args) => {
-   console.log(args[0]); // Объект ChatMessage
+   console.log(args[0]); // ChatMessage
 })
 ```
 Где **roomId** - уникальный идентификатор комнаты.
