@@ -30,7 +30,8 @@ var connection = new autobahn.Connection({
     realm: 'realm1',
     authmethods: ["ticket"],
     authid: 1,
-    onchallenge: (session, method, extra) => method === "ticket" ? userToken : false;
+    onchallenge: (session, method, extra) => 
+        method === "ticket" ? userToken : false;
 });
 connection.onopen = (sess) => session = sess;
 ```
