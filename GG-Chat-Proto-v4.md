@@ -11,7 +11,10 @@
 Подключение без авторизации:
 ```javascript
 var session;
-var connection = new autobahn.Connection({url: '<CONNECTION_URL>', realm: 'realm1'});
+var connection = new autobahn.Connection({
+    url: '<CONNECTION_URL>', 
+    realm: 'realm1'
+});
 connection.onopen = (sess) => session = sess;
 ```
 
